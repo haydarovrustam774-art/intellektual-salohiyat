@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Intellektual Salohiyat</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e40af">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+    <div id="global-error-banner" style="display:none; position:fixed; top:0; left:0; width:100%; background:red; color:white; padding:20px; z-index:999999; font-size:16px; font-weight:bold; white-space:pre-wrap; word-wrap:break-word;"></div>
+    <script>
+        window.onerror = function(message, source, lineno, colno, error) {
+            document.getElementById('global-error-banner').style.display = 'block';
+            document.getElementById('global-error-banner').textContent += "Xatolik yuz berdi:\n" + message + "\nLine: " + lineno + "\nCol: " + colno + "\nSource: " + source + "\n\nIltimos bu xatoni nusxalab menga tashlang!";
+            return false;
+        };
+        window.addEventListener("unhandledrejection", function(e) {
+            document.getElementById('global-error-banner').style.display = 'block';
+            document.getElementById('global-error-banner').textContent += "Kutilmagan xatolik (Promise):\n" + e.reason + "\n\nIltimos bu xatoni nusxalab menga tashlang!";
+        });
+    </script>
+    <div id="app">
+        <!-- Header -->
+        <header id="main-header" class="hidden">
+            <button id="back-btn" class="hidden" onclick="goBack()">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+            <h1 id="header-title">Asosiy Ekran</h1>
+        </header>
+
+        <!-- Screens -->
+        <main id="screens-container">
+            <!-- Login Screen -->
+            <section id="login-screen" class="screen auth-screen active">
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <div class="auth-icon">
+                            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"></path></svg>
+                        </div>
+                        <h2>Tizimga kirish</h2>
+                        <div style="text-align:center; margin-bottom: 20px; font-size: 0.95rem; color: var(--text-light); line-height: 1.5; padding: 0 10px;">
+                            <b>Intellektual Salohiyat</b> – Maktabgacha ta'lim tizimi rahbariyati va menejerlari uchun maxsus interaktiv ta'lim, diagnostika hamda malaka oshirish platformasi.
+                        </div>
+                        <form id="login-form">
+                            <div class="form-group">
+                                <label>Login</label>
+                                <input type="text" id="login-username" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Parol</label>
+                                <input type="password" id="login-password" required>
+                            </div>
+                            <div id="login-error" class="error-message hidden"></div>
+                            <button type="submit" class="primary-btn">Kirish</button>
+                        </form>
+                        <div class="auth-links">
+                            <p>Akkauntingiz yo'qmi? <a href="#" onclick="navigateTo('register-screen')">Ro'yxatdan o'tish</a></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Register Screen -->
+            <section id="register-screen" class="screen auth-screen">
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <h2>Ro'yxatdan o'tish</h2>
+                        <form id="register-form">
+                            <div class="form-group">
+                                <label>Ism va familiya</label>
+                                <input type="text" id="reg-fullname" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Viloyat</label>
+                                <select id="reg-region" required style="width: 100%; padding: 14px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 1rem; outline: none; font-family: inherit; margin-bottom: 5px;">
+                                    <option value="" disabled selected>Viloyatni tanlang</option>
+                                    <option value="Toshkent sh.">Toshkent sh.</option>
+                                    <option value="Toshkent v.">Toshkent v.</option>
+                                    <option value="Sirdaryo v.">Sirdaryo v.</option>
+                                    <option value="Jizzax v.">Jizzax v.</option>
+                                    <option value="Samarqand v.">Samarqand v.</option>
+                                    <option value="Buxoro v.">Buxoro v.</option>
+                                    <option value="Navoiy v.">Navoiy v.</option>
+                                    <option value="Xorazm v.">Xorazm v.</option>
+                                    <option value="Qoraqalpog'iston R.">Qoraqalpog'iston R.</option>
+                                    <option value="Qashqadaryo v.">Qashqadaryo v.</option>
+                                    <option value="Surxondaryo v.">Surxondaryo v.</option>
+                                    <option value="Andijon v.">Andijon v.</option>
+                                    <option value="Namangan v.">Namangan v.</option>
+                                    <option value="Farg'ona v.">Farg'ona v.</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Tuman yoki Shahar</label>
+                                <input type="text" id="reg-district" placeholder="Masalan: Yunusobod" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Ish joyi (Tashkilot)</label>
+                                <input type="text" id="reg-workplace" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Login o'ylab toping</label>
+                                <input type="text" id="reg-username" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Parol o'ylab toping</label>
+                                <input type="password" id="reg-password" required>
+                            </div>
+                            <div id="reg-error" class="error-message hidden"></div>
+                            <button type="submit" class="primary-btn">Tasdiqlash</button>
+                        </form>
+                        <div class="auth-links">
+                            <p><a href="#" onclick="goBack()">Orqaga qaytish</a></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Screen -->
+            <section id="admin-screen" class="screen dark-dashboard">
+                <div class="dash-header">
+                    <h2>Admin Dashboard</h2>
+                    <div style="display:flex; gap:10px;">
+                        <button class="dash-action-btn" onclick="navigateTo('admin-chat-screen')" style="background:var(--primary-color); color:white; border:none; padding:6px 12px; border-radius:6px; cursor:pointer;">Xabarlar</button>
+                        <button class="dash-action-btn" onclick="navigateTo('cms-screen')" style="background:var(--primary-color); color:white; border:none; padding:6px 12px; border-radius:6px; cursor:pointer;">+ Yangi mavzu</button>
+                        <button class="dash-action-btn" onclick="exportToCSV()" style="background:var(--success-color); color:white; border:none; padding:6px 12px; border-radius:6px; cursor:pointer;">Export CSV</button>
+                        <button class="dash-action-btn" onclick="toggleTheme()">Tema</button>
+                        <button class="dash-action-btn" onclick="openPasswordModal()">Sozlamalar</button>
+                        <button class="dash-logout-btn" onclick="logout()">Chiqish</button>
+                    </div>
+                </div>
+                <div class="dash-container">
+                    <div class="dash-grid">
+                        <!-- KPIs -->
+                        <div class="dash-widget kpi-widget span-3" style="display:flex; justify-content:space-around;">
+                            <div style="text-align:center;">
+                                <div class="kpi-title">Foydalanuvchilar</div>
+                                <div class="kpi-subtitle">Umumiy soni</div>
+                                <div class="kpi-value text-green" id="admin-kpi-users">0</div>
+                            </div>
+                        </div>
+
+                        <div class="dash-widget table-widget span-3">
+                            <div class="kpi-title">Yechilgan Testlar</div>
+                            <div class="kpi-subtitle">Bugun</div>
+                            <div class="kpi-value text-yellow" id="admin-kpi-tests">0</div>
+                        </div>
+                        <div class="dash-widget kpi-widget span-3" style="display:flex; justify-content:space-around;">
+                            <div style="text-align:center;">
+                                <div class="kpi-title">O'rtacha Natija</div>
+                                <div class="kpi-value text-green" id="admin-kpi-avg">0%</div>
+                            </div>
+                            <div style="text-align:center;">
+                                <div class="kpi-title">O'yin Natijalari</div>
+                                <div class="kpi-value text-blue" id="admin-kpi-games">0 ta</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bar Chart -->
+                        <div class="dash-widget chart-widget span-2">
+                            <div class="kpi-title">Test ishlash faolligi</div>
+                            <div class="kpi-subtitle">So'nggi 5 ta sanada</div>
+                            <div class="bar-chart-container" id="admin-bar-chart">
+                                <!-- Bars via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Donut Chart -->
+                        <div class="dash-widget donut-widget">
+                            <div class="kpi-title">Bloklar kesimida</div>
+                            <div class="kpi-subtitle">Yechilgan testlar ulushi</div>
+                            <div class="donut-container">
+                                <div class="donut-chart" id="admin-donut-chart"></div>
+                                <div class="donut-legend" id="admin-donut-legend">
+                                    <!-- Legends via JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Regions Bar Chart -->
+                        <div class="dash-widget chart-widget span-2">
+                            <div class="kpi-title">Viloyatlar kesimida natijalar</div>
+                            <div class="kpi-subtitle">O'rtacha o'zlashtirish foizi (%)</div>
+                            <div class="bar-chart-container" id="admin-region-chart">
+                                <!-- Bars via JS -->
+                            </div>
+                        </div>
+                        
+                        <!-- Workplace Donut Chart -->
+                        <div class="dash-widget donut-widget">
+                            <div class="kpi-title">Ish joylari kesimida</div>
+                            <div class="kpi-subtitle">Yechilgan testlar ulushi</div>
+                            <div class="donut-container">
+                                <div class="donut-chart" id="admin-workplace-chart"></div>
+                                <div class="donut-legend" id="admin-workplace-legend">
+                                    <!-- Legends via JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="dash-widget table-widget span-3">
+                            <div class="kpi-title">Foydalanuvchilar Natijalari</div>
+                            <div class="kpi-subtitle">Barcha testlar</div>
+                            <div class="dash-table-wrapper">
+                                <table class="dash-table">
+                                    <thead>
+                                        <tr>
+                            <th>TUR</th>
+                            <th>BLOK</th>
+                            <th>MAVZU</th>
+                            <th>NATIJA</th>
+                            <th>SANA</th>
+                        </tr>            </thead>
+                                    <tbody id="admin-dash-table">
+                                        <!-- Rows via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- User Management Table -->
+                        <div class="dash-widget table-widget span-3">
+                            <div class="kpi-title">Foydalanuvchilarni Boshqarish</div>
+                            <div class="kpi-subtitle">Barcha ro'yxatdan o'tganlar</div>
+                            <div class="dash-table-wrapper">
+                                <table class="dash-table">
+                                    <thead>
+                                        <tr>
+                                            <th>F.I.SH.</th>
+                                            <th>LOGIN</th>
+                                            <th>VILOYAT</th>
+                                            <th>ISH JOYI</th>
+                                            <th>BOSHQRUV</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-users-table">
+                                        <!-- Rows via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Stats Screen -->
+            <section id="user-stats-screen" class="screen dark-dashboard">
+                <div class="dash-header">
+                    <h2>Mening Natijalarim</h2>
+                    <div style="display:flex; gap:10px;">
+                        <button class="dash-action-btn" onclick="openPasswordModal()">Sozlamalar</button>
+                        <button class="dash-logout-btn" onclick="goBack()">Orqaga</button>
+                    </div>
+                </div>
+                <div class="dash-container">
+                    <div class="dash-grid" id="user-dash-grid">
+                        <!-- JS injects KPIs, Charts, Table -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Screen -->
+            <section id="dashboard-screen" class="screen">
+                <div class="dashboard-hero">
+                    <div class="hero-actions">
+                        <span id="welcome-text">Salom, Foydalanuvchi</span>
+                        <div class="hero-buttons">
+                            <button onclick="toggleTheme()" class="icon-btn" title="Temani o'zgartirish">
+                                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"></path></svg>
+                            </button>
+                            <button onclick="openPasswordModal()" class="icon-btn" title="Sozlamalar">
+                                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71-.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </button>
+                            <button onclick="navigateTo('user-stats-screen')" class="icon-btn" title="Mening natijalarim">
+                                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"></path></svg>
+                            </button>
+                            <button onclick="navigateTo('leaderboard-screen')" class="icon-btn" title="Reyting">
+                                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.496c-.621 0-1.125-.504-1.125-1.125v-6.75a3.375 3.375 0 016.75 0v6.75c0 .621-.504 1.125-1.125 1.125z"></path></svg>
+                            </button>
+                            <button onclick="navigateTo('chat-screen')" class="icon-btn" title="Chat" style="color:var(--primary-color);">
+                                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"></path></svg>
+                            </button>
+                            <button onclick="logout()" class="icon-btn" title="Chiqish">
+                                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-content">
+                        <h2>Ilmiy<br>Diagnostika<br>Tizimi</h2>
+                        <p>Ta'lim menejerlari intellektini baholash</p>
+                    </div>
+                </div>
+                <div class="container dashboard-container">
+                    <div id="sections-list" class="dashboard-grid">
+                        <!-- Buttons injected via JS -->
+                    </div>
+                    
+                    <div class="dashboard-stats-section" style="display:none;">
+                        <h3 class="section-title" style="text-align:left; margin-top:35px; margin-bottom:15px; font-size:1.3rem;">O'zlashtirish Grafigi</h3>
+                        <div id="dashboard-user-stats">
+                            <!-- Visual stats injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leaderboard Screen -->
+            <section id="leaderboard-screen" class="screen dark-dashboard">
+                <div class="dash-header">
+                    <h2>Umumiy Reyting</h2>
+                    <div style="display:flex; gap:10px;">
+                        <button class="dash-logout-btn" onclick="goBack()">Orqaga</button>
+                    </div>
+                </div>
+                <div class="dash-container">
+                    <div class="dash-widget table-widget span-3">
+                        <div class="kpi-title">Eng yaxshi natijalar</div>
+                        <div class="kpi-subtitle">Barcha testlar bo'yicha to'plangan ballar</div>
+                        <div class="dash-table-wrapper">
+                            <table class="dash-table">
+                                <thead>
+                                    <tr>
+                                        <th>O'RIN</th>
+                                        <th>F.I.SH.</th>
+                                        <th>VILOYAT</th>
+                                        <th>UMUMIY BALL</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leaderboard-table">
+                                    <!-- Rows via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CMS Screen -->
+            <section id="cms-screen" class="screen dark-dashboard">
+                <div class="dash-header">
+                    <h2>Mavzu Qo'shish</h2>
+                    <div style="display:flex; gap:10px;">
+                        <button class="dash-logout-btn" onclick="goBack()">Orqaga</button>
+                    </div>
+                </div>
+                <div class="dash-container">
+                    <div class="dash-widget span-3">
+                        <form id="cms-form" style="display:flex; flex-direction:column; gap:15px; color:#f8fafc;">
+                            <div>
+                                <label style="display:block; margin-bottom:5px;">Blok nomi (Yangi yoki mavjud)</label>
+                                <input type="text" id="cms-section" required style="width:100%; padding:10px; border-radius:8px; background:#0f172a; border:1px solid #334155; color:white;">
+                            </div>
+                            <div>
+                                <label style="display:block; margin-bottom:5px;">Mavzu nomi</label>
+                                <input type="text" id="cms-topic" required style="width:100%; padding:10px; border-radius:8px; background:#0f172a; border:1px solid #334155; color:white;">
+                            </div>
+                            <div>
+                                <label style="display:block; margin-bottom:5px;">Mavzu matni</label>
+                                <textarea id="cms-content" rows="6" required style="width:100%; padding:10px; border-radius:8px; background:#0f172a; border:1px solid #334155; color:white;"></textarea>
+                            </div>
+                            <div id="cms-questions-container" style="border:1px solid #334155; padding:15px; border-radius:8px;">
+                                <h4 style="margin-bottom:10px;">Test savollari</h4>
+                                <div id="cms-questions-list" style="display:flex; flex-direction:column; gap:15px; margin-bottom:15px;"></div>
+                                <button type="button" class="dash-action-btn" onclick="addCmsQuestion()">+ Savol qo'shish</button>
+                            </div>
+                            <button type="submit" class="primary-btn" style="margin-top:10px;">Mavzuni saqlash</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Topic List Screen -->
+            <section id="topic-list-screen" class="screen">
+                <div class="container">
+                    <div id="topics-list" class="list-group">
+                        <!-- Topics injected via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Content Screen -->
+            <section id="content-screen" class="screen">
+                <div class="container content-container">
+                    <div id="topic-content" class="text-content">
+                        <!-- Text injected via JS -->
+                    </div>
+                    
+                    <!-- Comments Section -->
+                    <div id="comments-section" style="margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                        <h3 style="margin-bottom: 15px; font-weight: 700;">Izohlar (<span id="comments-count">0</span>)</h3>
+                        <div id="comments-list" style="display:flex; flex-direction:column; gap:15px; margin-bottom:20px;">
+                            <!-- Comments injected via JS -->
+                        </div>
+                        <form id="comment-form" style="display:flex; flex-direction:column; gap:10px;">
+                            <textarea id="comment-input" rows="3" placeholder="Fikringizni qoldiring..." required style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--border-color); background:var(--card-bg); color:var(--text-color); font-family:inherit; resize:vertical;"></textarea>
+                            <button type="submit" class="primary-btn" style="padding:10px;">Izoh yozish</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="action-bar" style="display:flex; flex-wrap: wrap; gap:15px; padding:15px; background:var(--card-bg); border-top:1px solid var(--border-color); position: sticky; bottom: 0;">
+                    <button id="start-test-btn" class="primary-btn" style="flex:1; min-width: 140px;">Test</button>
+                    <button id="start-game-btn" class="primary-btn" style="flex:1; min-width: 140px; background:var(--secondary-color);">🎮 O'yin</button>
+                    <button onclick="startFlashcards()" class="primary-btn" style="flex:1; min-width: 140px; background:#8b5cf6;">🎴 Karta</button>
+                </div>
+            </section>
+
+            <!-- Flashcard Screen -->
+            <section id="flashcard-screen" class="screen">
+                <div class="container">
+                    <h3 style="text-align:center; margin-bottom:10px; color:var(--text-color);">Fleshkartalar</h3>
+                    <p style="text-align:center; color:var(--text-light); margin-bottom:20px;">Kartani o'girish uchun ustiga bosing</p>
+                    
+                    <div class="flashcard-container" onclick="document.getElementById('fc-inner').classList.toggle('flipped')">
+                        <div id="fc-inner" class="flashcard">
+                            <div class="flashcard-face flashcard-front" id="fc-front">Term</div>
+                            <div class="flashcard-face flashcard-back" id="fc-back">Definition</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display:flex; justify-content:space-between; margin-top:30px;">
+                        <button onclick="prevFlashcard()" class="primary-btn" style="width:45%; background:var(--text-light);">Oldingi</button>
+                        <button onclick="nextFlashcard()" class="primary-btn" style="width:45%;">Keyingi</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Game Screen -->
+            <section id="game-screen" class="screen">
+                <div class="container game-container" style="padding:20px;">
+                    <h3 style="text-align:center; margin-bottom:20px; font-weight:800; color:var(--text-color);">So'zlarni o'z o'rniga qo'ying</h3>
+                    <div id="game-sentence" class="game-sentence">
+                        <!-- Sentence with blanks -->
+                    </div>
+                    <div id="game-options" class="game-options">
+                        <!-- Word buttons -->
+                    </div>
+                    <div id="game-message" style="text-align:center; font-weight:bold; margin-top:15px; display:none;"></div>
+                </div>
+                <div class="action-bar" style="position: sticky; bottom: 0; background: white; padding: 15px; border-top: 1px solid #e2e8f0;">
+                    <button id="submit-game-btn" class="primary-btn" style="width: 100%;" disabled>Tekshirish</button>
+                </div>
+            </section>
+
+            <!-- User Chat Screen -->
+            <section id="chat-screen" class="screen dark-dashboard">
+                <div class="dash-header">
+                    <h2>Chat</h2>
+                    <div style="display:flex; gap:10px;">
+                        <button class="dash-logout-btn" onclick="goBack()">Orqaga</button>
+                    </div>
+                </div>
+                <div class="dash-container">
+                    <div class="dash-widget span-3 chat-container" style="padding:0;">
+                        <div class="chat-tabs">
+                            <div id="tab-global" class="chat-tab active" onclick="switchChatTab('global')">Global Chat</div>
+                            <div id="tab-admin" class="chat-tab" onclick="switchChatTab('admin')">Adminga murojaat</div>
+                        </div>
+                        <div id="chat-messages-container" class="chat-messages">
+                            <!-- Messages via JS -->
+                        </div>
+                        <form id="chat-form" class="chat-input-area">
+                            <input type="text" id="chat-input" placeholder="Xabaringizni yozing..." required autocomplete="off">
+                            <button type="submit" title="Yuborish">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"></path></svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Chat Screen -->
+            <section id="admin-chat-screen" class="screen dark-dashboard">
+                <div class="dash-header">
+                    <h2>Murojaatlar (Admin)</h2>
+                    <div style="display:flex; gap:10px;">
+                        <button class="dash-logout-btn" onclick="goBack()">Orqaga</button>
+                    </div>
+                </div>
+                <div class="dash-container">
+                    <!-- List of Threads -->
+                    <div class="dash-widget span-1" id="admin-threads-widget" style="padding:15px;">
+                        <h3 style="margin-bottom:15px; border-bottom:1px solid var(--border-color); padding-bottom:10px;">Chat ro'yxati</h3>
+                        <div id="admin-threads-list" class="admin-chat-list">
+                            <!-- Threads via JS -->
+                        </div>
+                    </div>
+                    <!-- Chat Window -->
+                    <div class="dash-widget span-2 chat-container" style="padding:0;" id="admin-chat-window-widget">
+                        <div class="chat-tabs" style="justify-content:center; align-items:center;">
+                            <h3 id="admin-chat-header-title" style="margin:0; padding:12px;">Xabarni tanlang</h3>
+                        </div>
+                        <div id="admin-chat-messages" class="chat-messages" style="display:none;"></div>
+                        <form id="admin-chat-form" class="chat-input-area" style="display:none;">
+                            <input type="text" id="admin-chat-input" placeholder="Javob yozing..." required autocomplete="off">
+                            <button type="submit" title="Yuborish">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"></path></svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Test Screen -->
+            <section id="test-screen" class="screen">
+                <div class="container test-container">
+                    <div class="progress-bar">
+                        <div id="progress-fill"></div>
+                    </div>
+                    <h3 id="question-text" class="question-text"></h3>
+                    <div id="options-list" class="options-container">
+                        <!-- Options injected via JS -->
+                    </div>
+                </div>
+                <div class="action-bar">
+                    <button id="submit-answer-btn" class="primary-btn" disabled>Javobni tasdiqlash</button>
+                </div>
+            </section>
+
+            <!-- Result Modal -->
+            <div id="result-modal" class="modal hidden">
+                <div class="modal-content">
+                    <h3>Natija</h3>
+                    <p id="result-text"></p>
+                    <div id="review-errors-container" style="display:none; text-align:left; max-height: 200px; overflow-y: auto; margin-bottom: 20px; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; font-size: 0.9rem;"></div>
+                    <div style="display:flex; gap:10px; justify-content: center;">
+                        <button id="review-btn" class="primary-btn" style="background-color: var(--error-color); display:none;" onclick="showReviewErrors()">Xatolarni ko'rish</button>
+                        <button id="close-modal-btn" class="primary-btn">Yopish</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Password Modal -->
+            <div id="password-modal" class="modal hidden">
+                <div class="modal-content" style="text-align:left;">
+                    <h3 style="margin-bottom:15px; color:var(--text-color); font-weight:800;">Parolni o'zgartirish</h3>
+                    <form id="password-form">
+                        <div class="form-group">
+                            <label>Eski parol</label>
+                            <input type="password" id="pw-old" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Yangi parol</label>
+                            <input type="password" id="pw-new" required>
+                        </div>
+                        <div id="pw-error" class="error-message hidden"></div>
+                        <div id="pw-success" style="color:var(--success-color); background:#ecfdf5; padding:10px; border-radius:8px; font-size:0.9rem; margin-bottom:20px; display:none; font-weight:600;">Parol muvaffaqiyatli o'zgartirildi!</div>
+                        <div style="display:flex; gap:10px;">
+                            <button type="submit" class="primary-btn" style="flex:1;">Saqlash</button>
+                            <button type="button" class="primary-btn" style="flex:1; background:var(--text-light); box-shadow:none;" onclick="closePasswordModal()">Yopish</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Admin Change User Password Modal -->
+            <div id="admin-change-password-modal" class="modal hidden">
+                <div class="modal-content" style="text-align:left;">
+                    <h3 style="margin-bottom:15px; color:var(--text-color); font-weight:800;">Foydalanuvchi parolini o'zgartirish</h3>
+                    <p id="admin-cp-username" style="margin-bottom:15px; font-weight:600; color:var(--primary-color);"></p>
+                    <form id="admin-change-password-form">
+                        <div class="form-group">
+                            <label>Yangi parol</label>
+                            <input type="text" id="admin-cp-new" required autocomplete="off">
+                        </div>
+                        <div style="display:flex; gap:10px; margin-top:20px;">
+                            <button type="submit" class="primary-btn" style="flex:1;">O'zgartirish</button>
+                            <button type="button" class="primary-btn" style="flex:1; background:var(--text-light); box-shadow:none;" onclick="closeAdminPasswordModal()">Yopish</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js').then(reg => {
+                reg.onupdatefound = () => {
+                    const installingWorker = reg.installing;
+                    installingWorker.onstatechange = () => {
+                        if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                            // New update available, force reload
+                            window.location.reload();
+                        }
+                    };
+                };
+            }).catch(err => console.error('Service Worker Error', err));
+            
+            // Force check for updates every time page is loaded
+            navigator.serviceWorker.ready.then(reg => reg.update());
+        }
+    </script>
+</body>
+</html>

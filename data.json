@@ -1,0 +1,357 @@
+{
+  "sections": [
+    {
+      "id": "nazariy",
+      "title": "Nazariy",
+      "topics": [
+        {
+          "id": "n1",
+          "title": "Intellektual salohiyat nima?",
+          "content": "Jamiyatning intellektual salohiyati – bu uning g‘oyalarni generatsiya qilish imkoniyati, ijtimoiy-iqtisodiy rivojlanish jarayonlariga yangiliklar kiritishi va bu bilan ilgariga harakat qilish uchun sharoitlar yaratishidir. Texnologik jarayon insonning ta’lim, ilmiy (yangi bilimlar) va texnik (kashfiyotlar, konstruksiyalash) faoliyati bilan ta’minlanadigan texnogen sivilizatsiya sharoitida fan va texnologiya sohasida inson kapitalidan foydalanish, ya’ni olimlar, muhandislar, konstruktorlar, texniklar, yuqori malakali ishchilar faoliyati moddiy ishlab chiqarish va ijtimoiy sohani rivojlantirishning hal qiluvchi omiliga aylanib bormoqda. Sivilizatsiyalashgan rivojlanishni ta’minlash bevosita jamiyat intellektual salohiyatining holatiga bog‘liq.",
+          "questions": [
+            {
+              "questionText": "Jamiyatning intellektual salohiyati deganda nima tushuniladi?",
+              "options": [
+                "G‘oyalarni generatsiya qilish imkoniyati",
+                "Faqat moddiy boylik to'plash",
+                "Sportdagi yutuqlar",
+                "Faqat aholi sonining o'sishi"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Texnogen sivilizatsiya sharoitida nima hal qiluvchi omilga aylanmoqda?",
+              "options": [
+                "Inson kapitalidan foydalanish",
+                "Tabiiy resurslarni sotish",
+                "Qishloq xo'jaligi",
+                "Faqat jismoniy mehnat"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Sivilizatsiyalashgan rivojlanishni ta’minlash bevosita nimaga bog‘liq?",
+              "options": [
+                "Jamiyat intellektual salohiyatining holatiga",
+                "Faqat texnika soniga",
+                "Qazilma boyliklarga",
+                "Faqat tashqi savdoga"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Yangi bilimlar qaysi faoliyat turiga kiradi?",
+              "options": [
+                "Ilmiy faoliyat",
+                "Texnik faoliyat",
+                "Ta'lim faoliyati",
+                "Jismoniy faoliyat"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Inson kapitaliga kimlar kiradi?",
+              "options": [
+                "Olimlar, muhandislar, konstruktorlar",
+                "Faqat rahbarlar",
+                "Faqat talabalar",
+                "Faqat chet ellik ishchilar"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Texnik faoliyat o'z ichiga nimalarni oladi?",
+              "options": [
+                "Kashfiyotlar va konstruksiyalash",
+                "Faqat yangi nazariyalar yaratish",
+                "Faqat kitob o'qish",
+                "San'at asarlarini yaratish"
+              ],
+              "correctAnswerIndex": 0
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "title": "Inson kapitali va milliy boylik",
+          "content": "Ma’lumki, AQSh va Yevropa yetakchi mamlakatlari rivojlanishining bazaviy metodologiyasi aynan inson kapitaliga asoslangan bo‘lib, bu kapital ularda milliy boylikning 70-80 foizidan ko‘prog‘ini tashkil etadi. Bugungi kunda mamlakatimizda inson kapitalini rivojlantirishga qaratilayotgan katta e’tibor yangi jamiyatni barpo etishning muhim omili bo‘lib hisoblanadi. Respublikamizda millatni intellektual shakllantirishning uchta asosiy jihati mavjud. Bular: ta’lim tizimini rivojlantirishda sifat o‘zgarishlariga erishish, fanni rivojlantirish va mamlakat ilmiy salohiyatini oshirish, innovatsion tizimni rivojlantirish.",
+          "questions": [
+            {
+              "questionText": "AQSh va Yevropa yetakchi mamlakatlarida inson kapitali milliy boylikning qancha foizini tashkil etadi?",
+              "options": [
+                "70-80 foiz",
+                "20-30 foiz",
+                "50 foiz",
+                "90-100 foiz"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Mamlakatimizda yangi jamiyatni barpo etishning muhim omili nima?",
+              "options": [
+                "Inson kapitalini rivojlantirish",
+                "Faqat binolar qurish",
+                "Importni oshirish",
+                "Soliqlarni kamaytirish"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Millatni intellektual shakllantirishning nechta asosiy jihati ko'rsatilgan?",
+              "options": [
+                "3 ta",
+                "2 ta",
+                "4 ta",
+                "5 ta"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Quyidagilardan qaysi biri millatni intellektual shakllantirish jihatiga kirmaydi?",
+              "options": [
+                "Sportni rivojlantirish",
+                "Ta’lim tizimini rivojlantirish",
+                "Fanni rivojlantirish",
+                "Innovatsion tizimni rivojlantirish"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Rivojlangan davlatlarning bazaviy metodologiyasi nimaga asoslangan?",
+              "options": [
+                "Inson kapitaliga",
+                "Xom-ashyo eksportiga",
+                "Arzon ishchi kuchiga",
+                "Faqat harbiy sanoatga"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Innovatsion tizimni rivojlantirish nimanig bir qismi hisoblanadi?",
+              "options": [
+                "Millatni intellektual shakllantirishning",
+                "Faqat iqtisodiy inqirozning",
+                "Demografik o'sishning",
+                "Geografik kengayishning"
+              ],
+              "correctAnswerIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagnostika",
+      "title": "Diagnostika",
+      "topics": [
+        {
+          "id": "d1",
+          "title": "Menejerlarning intellektual salohiyatini tashxislash",
+          "content": "Bugungi globallashuv sharoitida ta’lim tizimini modernizatsiya qilish, boshqaruv sifatini oshirish hamda inson kapitalini rivojlantirish dolzarb ilmiy-amaliy muammo sifatida namoyon bo‘lmoqda. Ayniqsa, maktabgacha ta’lim tizimida samarali boshqaruvni ta’minlash, ta’lim sifatini oshirish va innovatsion yondashuvlarni joriy etish bevosita menejerlarning intellektual salohiyati bilan chambarchas bog‘liqdir. Shu jihatdan, maktabgacha ta’lim tashkiloti menejerlarining intellektual salohiyatini tashxislash nafaqat ularning mavjud kasbiy kompetensiyalarini aniqlash, balki ularni rivojlantirish yo‘nalishlarini belgilashga xizmat qiluvchi ilmiy-pedagogik jarayon hisoblanadi.",
+          "questions": [
+            {
+              "questionText": "Maktabgacha ta’lim tizimida samarali boshqaruv nimaga bog'liq?",
+              "options": [
+                "Menejerlarning intellektual salohiyatiga",
+                "Faqat moliyaviy resurslarga",
+                "Bolalar soniga",
+                "Bino kattaligiga"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Menejerlarning intellektual salohiyatini tashxislashning asosiy maqsadi nima?",
+              "options": [
+                "Kompetensiyalarni aniqlash va rivojlantirish yo'nalishlarini belgilash",
+                "Ularni ishdan bo'shatish",
+                "Faqat maoshini hisoblash",
+                "Yangi xodimlarni qabul qilish"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Tashxislash qanday jarayon hisoblanadi?",
+              "options": [
+                "Ilmiy-pedagogik",
+                "Faqat moliyaviy",
+                "Faqat texnik",
+                "Yuridik"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Globallashuv sharoitida dolzarb muammo nima?",
+              "options": [
+                "Ta’lim tizimini modernizatsiya qilish va boshqaruv sifatini oshirish",
+                "Ta'limdan voz kechish",
+                "Faqat raqamli texnologiyalar sotib olish",
+                "Xodimlar sonini qisqartirish"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Inson kapitalini rivojlantirish nima sifatida namoyon bo'lmoqda?",
+              "options": [
+                "Dolzarb ilmiy-amaliy muammo",
+                "Keraksiz jarayon",
+                "Faqat iqtisodiy foyda",
+                "Eski an'ana"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Innovatsion yondashuvlarni joriy etish nima bilan chambarchas bog'liq?",
+              "options": [
+                "Menejerlarning intellektual salohiyati",
+                "Faqat qonunchilik bilan",
+                "Ota-onalar talabi",
+                "Binolarning holati"
+              ],
+              "correctAnswerIndex": 0
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Tashxislash mexanizmlari",
+          "content": "Tashxislash mexanizmlarini ilmiy asosda ishlab chiqish, menejerlarning kognitiv, refleksiv, ijtimoiy va innovatsion faoliyatini kompleks baholash imkonini beradi. Bu esa o‘z navbatida boshqaruv samaradorligini oshirish va ta’lim sifatini takomillashtirishga xizmat qiladi. Bugungi kunda ta’lim tizimida ro‘y berayotgan modernizatsiya jarayonlari maktabgacha ta’lim tashkilotlari faoliyatini sifat jihatdan yangi bosqichga olib chiqishni talab etmoqda.",
+          "questions": [
+            {
+              "questionText": "Tashxislash mexanizmlari qaysi faoliyatni baholash imkonini beradi?",
+              "options": [
+                "Kognitiv, refleksiv, ijtimoiy va innovatsion faoliyatni",
+                "Faqat jismoniy faoliyatni",
+                "Faqat moliyaviy operatsiyalarni",
+                "Oshxona ishlarini"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Kompleks baholash nima uchun xizmat qiladi?",
+              "options": [
+                "Boshqaruv samaradorligini oshirishga",
+                "Muammolarni yashirishga",
+                "Faqat hisobot topshirishga",
+                "Xodimlarni jazolashga"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Modernizatsiya jarayonlari nimani talab etmoqda?",
+              "options": [
+                "Faoliyatni sifat jihatdan yangi bosqichga olib chiqishni",
+                "Eski tizimda qolishni",
+                "Barcha xodimlarni almashtirishni",
+                "Ta'lim sifatini pasaytirishni"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Menejerlarning ijtimoiy faoliyatini baholash qaysi mexanizm orqali amalga oshiriladi?",
+              "options": [
+                "Tashxislash mexanizmlari orqali",
+                "Moliyaviy audit orqali",
+                "Tibbiy ko'rik orqali",
+                "Faqat ota-onalar so'rovi orqali"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Ta’lim sifatini takomillashtirish nima orqali ta'minlanadi?",
+              "options": [
+                "Boshqaruv samaradorligini oshirish orqali",
+                "Kitoblar sonini ko'paytirish",
+                "Dars soatlarini uzaytirish",
+                "Ta'tilni ko'paytirish"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Qaysi xususiyat kompleks baholashga kirmaydi?",
+              "options": [
+                "Jismoniy kuch",
+                "Kognitiv qobiliyat",
+                "Refleksiv faoliyat",
+                "Innovatsion faoliyat"
+              ],
+              "correctAnswerIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pedagogika",
+      "title": "Pedagogika",
+      "topics": [
+        {
+          "id": "p1",
+          "title": "Pedagogik kompetensiyalar",
+          "content": "Intellektual salohiyat — bu shaxsning bilim, ko‘nikma, tafakkur, mantiqiy tahlil, ijodiy yondashuv hamda qaror qabul qilish qobiliyatlarini o‘z ichiga oluvchi murakkab psixologik-pedagogik tizimdir. Maktabgacha ta’lim menejeri uchun intellektual salohiyat nafaqat nazariy bilimlarga ega bo‘lish, balki ularni real boshqaruv vaziyatlarida samarali qo‘llay olish bilan ham belgilanadi. Ilmiy adabiyotlarda intellektual salohiyat turlicha talqin qilinadi. Xususan, L.S. Vygotskiy intellektual rivojlanishni ijtimoiy muhit va 'yaqin rivojlanish zonasi' bilan bog‘laydi.",
+          "questions": [
+            {
+              "questionText": "Intellektual salohiyat qanday tizim hisoblanadi?",
+              "options": [
+                "Psixologik-pedagogik tizim",
+                "Moliyaviy tizim",
+                "Siyosiy tizim",
+                "Faqat biologik tizim"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Maktabgacha ta’lim menejeri intellektual salohiyatiga nimalar kiradi?",
+              "options": [
+                "Nazariy bilimlarni real vaziyatlarda qo'llay olish",
+                "Faqat diplomga ega bo'lish",
+                "Faqat kompyuterda tez yozish",
+                "Xorijiy tillarni bilish"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "L.S. Vygotskiy intellektual rivojlanishni nima bilan bog'laydi?",
+              "options": [
+                "Ijtimoiy muhit va 'yaqin rivojlanish zonasi'",
+                "Genetika va nasl",
+                "Ovqatlanish tizimi",
+                "Jismoniy harakat"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Qaysi biri intellektual salohiyat qismlaridan emas?",
+              "options": [
+                "Jismoniy kuch",
+                "Bilim",
+                "Tafakkur",
+                "Ijodiy yondashuv"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Intellektual salohiyat murakkabmi yoki oddiy jarayonmi?",
+              "options": [
+                "Murakkab",
+                "Oddiy",
+                "O'zgarmas",
+                "O'lchanmaydigan"
+              ],
+              "correctAnswerIndex": 0
+            },
+            {
+              "questionText": "Nazariy bilimlarni nimada qo'llash muhim?",
+              "options": [
+                "Real boshqaruv vaziyatlarida",
+                "Faqat imtihonda",
+                "Uy ishlarida",
+                "Faqat hujjatlarda"
+              ],
+              "correctAnswerIndex": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
